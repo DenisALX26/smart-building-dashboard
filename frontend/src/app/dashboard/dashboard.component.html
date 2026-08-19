@@ -1,0 +1,28 @@
+<div class="dashboard-grid">
+  <div class="zone-card" *ngFor="let zone of zones" [ngClass]="{'power-off': !zone.poweredOn}">
+    <h3>{{ zone.name }}</h3>
+    <p>Categorie: <strong>{{ zone.category }}</strong></p>
+    <p>Status:
+      <span class="status-badge" [class.on]="zone.poweredOn" [class.off]="!zone.poweredOn">
+        {{ zone.poweredOn ? 'ONLINE' : 'OFFLINE' }}
+      </span>
+    </p>
+    
+    <button (click)="togglePower(zone)" [class.btn-danger]="zone.poweredOn" [class.btn-success]="!zone.poweredOn">
+      {{ zone.poweredOn ? 'Oprește Alimentarea' : 'Pornește Alimentarea' }}
+    </button>
+
+    <button class="btn-info" (click)="viewChart(zone)">
+      📊 Vezi Istoric Consum
+    </button>
+  </div>
+</div>
+
+<div class="chart-container" *ngIf="selectedZone">
+  <h2>Evoluție Consum: {{ selectedZone.name }}</h2>
+  <canvas baseChart
+       [data]="lineChartData"
+       [options]="lineChartOptions"
+       [type]="'line'">
+  </canvas>
+</div>
